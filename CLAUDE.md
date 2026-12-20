@@ -22,6 +22,7 @@ npx ng build --base-href=/pryma-solutions/   # preview builds before the domain 
 - Pages live in `src/app/pages/<name>/`, lazy-loaded via `loadComponent`.
 - Never a raw `href` for internal links — `routerLink` only (base-href changes between preview and production).
 - Demo routes (`/demo/*`) use their own shell-less layout, not `AppComponent`.
+- `/wedding` (`src/app/wedding/`) is a private, Hungarian-only mini-site with its own design system. The design system, copy and i18n rules below do not apply to it. Keep it `noindex` and out of the sitemap.
 
 ## Design system — non-negotiable
 

@@ -1,0 +1,21 @@
+<wd-fonts />
+<div class="wd-root" lang="hu">
+  @if (envelope()) {
+    <wd-envelope [live]="sealed()" (opened)="onOpened()" />
+  }
+
+  <header class="wd-nav" [attr.inert]="sealed() ? '' : null">
+    <a class="wd-nav__home" routerLink="/wedding">{{ w.couple.a }} <em>és</em> {{ w.couple.b }}</a>
+    <nav class="wd-nav__links" aria-label="Esküvő">
+      <a wdButton size="sm" routerLink="/wedding" routerLinkActive #home="routerLinkActive"
+         [variant]="home.isActive ? 'secondary' : 'ghost'" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Részletek</a>
+      <a wdButton size="sm" routerLink="/wedding/szallas" routerLinkActive #stay="routerLinkActive"
+         [variant]="stay.isActive ? 'secondary' : 'ghost'" ariaCurrentWhenActive="page">Szállás</a>
+      <a wdButton size="sm" routerLink="/wedding/visszajelzes" ariaCurrentWhenActive="page">Visszajelzés</a>
+    </nav>
+  </header>
+
+  <div class="wd-page" [attr.inert]="sealed() ? '' : null">
+    <router-outlet />
+  </div>
+</div>
