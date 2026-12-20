@@ -1,0 +1,12 @@
+:host { display: block; }
+.stay { background: var(--gradient-sunset-soft); min-height: calc(100svh - 68px); padding: 72px 24px 112px; }
+.stay__inner { max-width: var(--container-narrow); margin: 0 auto; text-align: center; }
+.stay__head {
+  margin-bottom: 40px;
+  h1 { margin-top: 20px; }
+  p { max-width: 480px; margin: 16px auto 0; }
+}
+.hotel__address { color: var(--text-2); margin: 6px 0 20px; }
+.hotel__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.stay__note { margin-top: 24px; }
+@media (max-width: 720px) { .stay { padding: 48px 16px 80px; } }
