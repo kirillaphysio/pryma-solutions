@@ -1,0 +1,92 @@
+// Timeline after the click (seconds):
+//   0 – .7    flap opens, monogram fades
+//   .3 – 2.7  seal floats into the sun's place (animated in envelope.ts),
+//             while the sky turns with it: white → golden → dusk
+//   .6 – 1.3  envelope sinks away
+//   1.2 – 2.7 horizon rises in front of the sun
+//   2.7 – 3.6 overlay fades into the page underneath
+$w: 'min(86vw, 440px, 80vh)'; // envelope width; the seal is a fifth of it
+
+:host {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #fff; outline: none;
+  transition: opacity .9s ease 2.7s, visibility 0s linear 3.6s;
+}
+:host(.is-opening) { opacity: 0; visibility: hidden; }
+
+.sky, .ground, .env, .sun { position: absolute; display: block; }
+
+.sky { left: 0; right: 0; top: 0; height: 100%; z-index: 1; opacity: 0; background-repeat: no-repeat; }
+.sky--gold { background-color: #fff; background-image: linear-gradient(#fff 0%, #ffe4c4 55%, #fdad66 100%), linear-gradient(#fdad66, #fdad66); transition: opacity 1.5s ease-in-out .3s; }
+.sky--dusk { background-color: #ffb4c9; background-image: var(--gradient-sunset-soft), linear-gradient(#fdad66, #fdad66); transition: opacity 1.7s ease-in-out 1s; }
+:host(.is-opening) .sky { opacity: 1; }
+
+.env {
+  left: calc(50% - #{$w} / 2); top: calc(50% - #{$w} / 3); width: #{$w}; aspect-ratio: 3 / 2;
+  z-index: 2; perspective: 1200px; transition: opacity .7s ease .6s, transform .7s var(--ease-soft) .6s;
+  > span { position: absolute; display: block; }
+}
+:host(.is-opening) .env { opacity: 0; transform: translateY(48px); }
+
+.env__back { inset: 0; z-index: 1; border-radius: 16px; background: #f4c9cf; box-shadow: var(--shadow-3); }
+
+// The clip sits on the pseudo-elements only, so the shadow can follow the V-shaped edge.
+.env__pocket {
+  inset: 0; z-index: 3; filter: drop-shadow(0 -2px 5px rgba(94, 46, 69, .16));
+  &::before, &::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+  &::before {
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, var(--cream-100), var(--cream-50) 50%, var(--cream-100));
+  }
+  &::after { clip-path: polygon(0 100%, 50% 45%, 100% 100%); background: linear-gradient(#ffe9e0, #fff4ea); }
+}
+
+// The top flap swings up, then drops behind the pocket halfway through.
+.env__flap {
+  left: 0; right: 0; top: 0; height: 60%; z-index: 4; transform-origin: top;
+  filter: drop-shadow(0 4px 6px rgba(94, 46, 69, .16));
+  transition: transform .7s var(--ease-soft), z-index 0s linear .25s, filter 0s linear .25s;
+  &::before {
+    content: ''; position: absolute; inset: 0; border-radius: 16px 16px 0 0;
+    clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%);
+    background: var(--blush-100); transition: background-color 0s linear .25s;
+  }
+}
+:host(.is-opening) .env__flap {
+  z-index: 2; filter: none; transform: rotateX(180deg);
+  &::before { background: #f8d6dc; }
+}
+
+// The seal is the sun: same gradient as .hero__sun on the front page.
+.sun {
+  left: calc(50% - #{$w} / 10); top: calc(50% - #{$w} / 30); width: calc(#{$w} / 5); height: calc(#{$w} / 5);
+  z-index: 3; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--gradient-sun);
+  box-shadow: 0 0 0 4px rgba(255, 104, 35, .28), 0 8px 24px rgba(255, 104, 35, .35);
+  transition: transform .26s var(--ease-soft), box-shadow .6s;
+  animation: wd-seal-pulse 2.4s var(--ease-soft) infinite;
+  &:hover { transform: scale(1.06); }
+  &:focus-visible { outline: 2px solid var(--plum-900); outline-offset: 8px; }
+}
+:host(.is-opening) .sun { cursor: default; transform: none; box-shadow: 0 0 0 0 transparent; animation: none; }
+
+.sun__mark {
+  display: flex; align-items: center; justify-content: center; gap: 2px; color: #fff;
+  font: 400 clamp(18px, 5.4vw, 28px)/1 var(--font-display); text-shadow: 0 1px 3px rgba(126, 10, 82, .35);
+  transition: opacity .3s;
+  i { font-size: .7em; }
+}
+:host(.is-opening) .sun__mark { opacity: 0; }
+
+// Same shape and colour as .hero__horizon, carried on to the bottom of the screen.
+.ground {
+  left: 0; right: 0; top: 100%; bottom: 0; z-index: 4; pointer-events: none;
+  background: var(--bg-page); border-radius: 48px 48px 0 0; transform: translateY(100%);
+  transition: transform 1.5s cubic-bezier(.45, 0, .3, 1) 1.2s;
+}
+:host(.is-opening) .ground { transform: none; }
+
+@keyframes wd-seal-pulse {
+  50% { box-shadow: 0 0 0 10px rgba(255, 104, 35, .14), 0 8px 30px rgba(255, 104, 35, .45); }
+}
+
+// The envelope needs a script to open; without one it must not cover the page.
+@media (scripting: none) { :host { display: none; } }
