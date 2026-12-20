@@ -1,0 +1,16 @@
+:host { display: block; }
+.rsvp { background: var(--gradient-sunset-soft); min-height: calc(100svh - 68px); padding: 72px 24px 112px; }
+.rsvp__inner { max-width: var(--container-narrow); margin: 0 auto; }
+.rsvp__head { text-align: center; margin-bottom: 40px; h1 { margin-top: 20px; } }
+.rsvp__card { padding: 40px; }
+form { display: grid; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: flex; gap: 32px; flex-wrap: wrap; }
+.diet legend { color: var(--text-2); margin-bottom: 12px; padding: 0; }
+.diet__tags { display: flex; gap: 10px; flex-wrap: wrap; }
+.diet__other { margin-top: 16px; }
+.actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 720px) { .rsvp { padding: 48px 16px 80px; } .rsvp__card { padding: 24px; } }
