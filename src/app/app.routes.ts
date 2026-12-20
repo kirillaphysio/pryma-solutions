@@ -42,6 +42,12 @@ export const routes: Routes = [
       import('./pages/demo/asztalos/asztalos-work').then((m) => m.WorkshopWork),
   },
 
+  // --- Wedding invitation: its own design system and chrome, noindex -------
+  {
+    path: 'wedding',
+    loadChildren: () => import('./wedding/wedding.routes'),
+  },
+
   // --- Public site: everything below wears the SiteShell chrome ------------
   {
     path: '',

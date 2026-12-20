@@ -1,0 +1,52 @@
+@use 'styles/design-system';
+
+// The page around .wd-root: light native controls, scrollbar and overscroll instead of the site's navy.
+html:has(.wd-root) {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  --scrollbar-track: #fff8f1;
+  --scrollbar-thumb: #ebd6da;
+  --scrollbar-thumb-hover: #ffb4c9;
+}
+body:has(.wd-root) { background: #fff8f1; }
+html:has(.wd-env.is-live) { overflow: hidden; }
+body:has(.wd-env.is-live) { background: #fff; }
+
+// Shell, plus the few rules Angular needs on top of the design system's stylesheet.
+.wd-root {
+  min-height: 100vh;
+
+  // The site's global styles may restyle native controls; give the wedding pages their own.
+  button, input, select, textarea { font-family: inherit; }
+  em { font-style: italic; }
+  h1, h2, h3, h4 { color: inherit; text-transform: none; }
+  p { color: inherit; }
+  // The site adds a cyan glow on link hover, and its focus outline reads --focus-ring,
+  // which this design system redefines as a box-shadow.
+  a:hover { text-shadow: none; }
+  a:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+  .wd-nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 32px; background: rgba(255, 248, 241, .86);
+    backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .wd-nav__home { font: 400 28px/1 var(--font-display); color: var(--plum-900); text-decoration: none; white-space: nowrap; }
+  .wd-nav__links { display: flex; gap: 8px; align-items: center; }
+
+  .wd-page { animation: wd-in .5s var(--ease-soft); }
+
+  @media (max-width: 720px) {
+    .wd-nav { padding: 10px 16px; flex-direction: column; }
+    .wd-nav__home { font-size: 24px; }
+    .wd-nav__links .wd-btn--sm { padding: 8px 14px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wd-page { animation: none; }
+    *, *::before, *::after { transition-duration: 0s !important; }
+  }
+}
+
+@keyframes wd-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
