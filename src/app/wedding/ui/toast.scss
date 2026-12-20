@@ -1,0 +1,6 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-toast {display:inline-flex;align-items:center;gap:12px;padding:14px 20px 14px 16px;background:var(--plum-900);color:var(--cream-50);border-radius:var(--radius-pill);font:500 15px/1.3 var(--font-body);box-shadow:var(--shadow-3)}
+  .wd-toast__dot {width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gradient-horizon);color:var(--plum-900)}
+  .wd-toast--error .wd-toast__dot {background:#fff;color:var(--error)}
+}

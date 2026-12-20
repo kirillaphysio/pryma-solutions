@@ -1,0 +1,14 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-field {display:flex;flex-direction:column;gap:8px;font-family:var(--font-body)}
+  .wd-field__label {font:600 12px/1 var(--font-body);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-2)}
+  .wd-field__control {font:400 16px/1.4 var(--font-body);color:var(--text-1);background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;min-height:48px;width:100%;transition:border-color var(--dur-base) var(--ease-soft),box-shadow var(--dur-base) var(--ease-soft)}
+  .wd-field__control::placeholder {color:#A88A98}
+  .wd-field__control:hover {border-color:var(--flamingo-500)}
+  .wd-field__control:focus {outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,24,163,.15)}
+  textarea.wd-field__control {min-height:110px;resize:vertical}
+  select.wd-field__control {appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23D10F86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+  .wd-field__hint {font-size:13px;color:var(--text-2)}
+  .wd-field.is-error .wd-field__control {border-color:var(--error)}
+  .wd-field.is-error .wd-field__hint {color:var(--error)}
+}

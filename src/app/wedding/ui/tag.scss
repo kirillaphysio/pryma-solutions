@@ -1,0 +1,9 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-tag {display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--font-body);padding:10px 16px;border-radius:var(--radius-pill);background:#fff;color:var(--text-1);border:1.5px solid var(--border);cursor:pointer;transition:all var(--dur-base) var(--ease-soft)}
+  .wd-tag:hover {border-color:var(--flamingo-500)}
+  .wd-tag:focus-visible {outline:none;box-shadow:var(--focus-ring)}
+  .wd-tag.is-selected {background:var(--blush-100);border-color:var(--accent);color:var(--berry-700)}
+  .wd-tag__x {display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(94,46,69,.1);font-size:12px;line-height:1}
+  button.wd-tag { appearance: none; }
+}

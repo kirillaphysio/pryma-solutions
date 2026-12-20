@@ -1,0 +1,14 @@
+// Self-hosted fonts (npm: @fontsource/dm-sans, @fontsource/instrument-serif, @fontsource/pinyon-script).
+// latin + latin-ext covers Hungarian (ő, ű); the browser downloads a face only when a page uses it.
+@use '@fontsource/dm-sans/latin-400' as dm400;
+@use '@fontsource/dm-sans/latin-ext-400' as dm400x;
+@use '@fontsource/dm-sans/latin-500' as dm500;
+@use '@fontsource/dm-sans/latin-ext-500' as dm500x;
+@use '@fontsource/dm-sans/latin-600' as dm600;
+@use '@fontsource/dm-sans/latin-ext-600' as dm600x;
+@use '@fontsource/instrument-serif/latin-400' as is400;
+@use '@fontsource/instrument-serif/latin-ext-400' as is400x;
+@use '@fontsource/instrument-serif/latin-400-italic' as is400i;
+@use '@fontsource/instrument-serif/latin-ext-400-italic' as is400ix;
+@use '@fontsource/pinyon-script/latin-400' as ps400;
+@use '@fontsource/pinyon-script/latin-ext-400' as ps400x;

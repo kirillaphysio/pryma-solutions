@@ -1,0 +1,24 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-choice {display:inline-flex;align-items:center;gap:12px;font:400 16px/1.4 var(--font-body);cursor:pointer;color:var(--text-1)}
+  .wd-choice input {position:absolute;opacity:0;pointer-events:none}
+  .wd-choice__box {flex:none;width:24px;height:24px;border:1.5px solid var(--plum-500);background:#fff;display:grid;place-items:center;transition:all var(--dur-base) var(--ease-soft);color:#fff}
+  .wd-choice--check .wd-choice__box {border-radius:var(--radius-sm)}
+  .wd-choice--radio .wd-choice__box {border-radius:50%}
+  .wd-choice input:checked+.wd-choice__box {background:var(--accent);border-color:var(--accent)}
+  .wd-choice--check .wd-choice__box::after {content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform var(--dur-fast) var(--ease-soft)}
+  .wd-choice--check input:checked+.wd-choice__box::after {transform:rotate(45deg) scale(1)}
+  .wd-choice--radio .wd-choice__box::after {content:'';width:10px;height:10px;border-radius:50%;background:#fff;transform:scale(0);transition:transform var(--dur-fast) var(--ease-soft)}
+  .wd-choice--radio input:checked+.wd-choice__box::after {transform:scale(1)}
+  .wd-choice input:focus-visible+.wd-choice__box {box-shadow:var(--focus-ring)}
+  .wd-choice.is-disabled {opacity:.45;cursor:not-allowed}
+  .wd-switch {display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:400 16px/1.4 var(--font-body)}
+  .wd-switch input {position:absolute;opacity:0}
+  .wd-switch__track {width:52px;height:30px;border-radius:var(--radius-pill);background:var(--plum-200);position:relative;transition:background var(--dur-base) var(--ease-soft)}
+  .wd-switch__track::after {content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1);transition:transform var(--dur-base) var(--ease-soft)}
+  .wd-switch input:checked+.wd-switch__track {background:var(--gradient-horizon)}
+  .wd-switch input:checked+.wd-switch__track::after {transform:translateX(22px)}
+  .wd-switch input:focus-visible+.wd-switch__track {box-shadow:var(--focus-ring)}
+  .wd-choice:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+  .wd-choice, .wd-switch { position: relative; }
+}

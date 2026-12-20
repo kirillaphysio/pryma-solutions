@@ -1,0 +1,9 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-badge {display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-body);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;padding:8px 14px;border-radius:var(--radius-pill)}
+  .wd-badge--blush {background:var(--blush-100);color:var(--berry-700)}
+  .wd-badge--apricot {background:var(--apricot-100);color:var(--ember-700)}
+  .wd-badge--berry {background:var(--accent);color:#fff}
+  .wd-badge--ink {background:var(--plum-900);color:var(--cream-50)}
+  .wd-badge--sage {background:#E3F1E8;color:#2F6B46}
+}

@@ -1,0 +1,9 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-scrim {position:fixed;inset:0;background:rgba(58,20,40,.5);backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;z-index:100}
+  .wd-scrim--inline {position:absolute}
+  .wd-dialog {background:var(--cream-50);border-radius:var(--radius-xl);padding:40px;max-width:480px;width:100%;box-shadow:var(--shadow-3);text-align:center}
+  .wd-dialog__title {font:400 34px/1.1 var(--font-display)}
+  .wd-dialog__body {color:var(--text-2);margin-top:12px}
+  .wd-dialog__actions {display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+}

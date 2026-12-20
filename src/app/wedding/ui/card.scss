@@ -1,0 +1,11 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  wd-card.wd-card { display: block; }
+  .wd-card {background:var(--bg-card);border-radius:var(--radius-xl);padding:var(--space-8);color:var(--text-1);box-shadow:var(--shadow-inset)}
+  .wd-card--raised {box-shadow:var(--shadow-2)}
+  .wd-card--blush {background:var(--blush-100);box-shadow:none}
+  .wd-card--cream {background:var(--cream-100);box-shadow:none}
+  .wd-card--sunset {background:var(--gradient-sunset);color:#fff;box-shadow:var(--shadow-3)}
+  .wd-card--dusk {background:var(--mesh-dusk);color:var(--text-on-deep);box-shadow:var(--shadow-3)}
+  .wd-card--arch {border-radius:var(--radius-arch);padding-top:var(--space-16);text-align:center}
+}
