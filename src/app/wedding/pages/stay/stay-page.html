@@ -1,0 +1,21 @@
+<section class="stay">
+  <div class="stay__inner">
+    <header class="stay__head">
+      <wd-badge>{{ t.badge }}</wd-badge>
+      <h1 class="t-display-lg">{{ t.title }}</h1>
+      <p class="t-body-lg">{{ t.text }}</p>
+    </header>
+
+    <wd-card variant="raised" class="hotel">
+      <h2 class="t-heading-lg">{{ t.hotel.name }}</h2>
+      <p class="t-body-md hotel__address">{{ t.hotel.address }}</p>
+      <p class="t-body-md">{{ t.hotel.text }}</p>
+      <div class="hotel__actions">
+        <a wdButton variant="outline" iconRight="arrow-right" [href]="t.hotel.url" target="_blank" rel="noopener">A hotel oldala</a>
+        <a wdButton variant="outline" icon="map-pin" [href]="t.hotel.routeUrl" target="_blank" rel="noopener">Útvonal a helyszínre</a>
+      </div>
+    </wd-card>
+
+    <p class="t-body-sm stay__note">{{ t.note }}</p>
+  </div>
+</section>
