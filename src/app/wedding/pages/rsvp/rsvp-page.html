@@ -7,14 +7,9 @@
 
     <wd-card variant="raised" class="rsvp__card">
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <div class="grid2">
-          <label wdField label="Teljes név" [error]="nameError()">
-            <input wdControl formControlName="name" autocomplete="name" maxlength="120" placeholder="A neved" required />
-          </label>
-          <label wdField label="E-mail" [error]="emailError()">
-            <input wdControl formControlName="email" type="email" autocomplete="email" maxlength="200" placeholder="te@pelda.hu" required />
-          </label>
-        </div>
+        <label wdField label="Teljes név" [error]="nameError()">
+          <input wdControl formControlName="name" autocomplete="name" maxlength="120" placeholder="A neved" required />
+        </label>
 
         <fieldset class="choices">
           <legend class="sr-only">Részvétel</legend>

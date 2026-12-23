@@ -3,7 +3,7 @@
  * Telepítés: lásd README.md, "Visszajelzések Google Sheetbe".
  */
 const SHEET_NAME = 'Visszajelzések';
-const HEADERS = ['Időpont', 'Név', 'E-mail', 'Jön?', 'Vendégek', 'Ételérzékenység', 'Üzenet'];
+const HEADERS = ['Időpont', 'Név', 'Jön?', 'Vendégek', 'Ételérzékenység', 'Üzenet'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -11,11 +11,10 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.website) return ok_(); // honeypot: bot
-    if (!clean_(d.name) || !clean_(d.email)) return ok_();
+    if (!clean_(d.name)) return ok_();
     sheet_().appendRow([
       new Date(),
       clean_(d.name),
-      clean_(d.email),
       d.attending === 'no' ? 'Nem' : 'Igen',
       clean_(d.guests),
       (Array.isArray(d.diet) ? d.diet : []).map((x) => clean_(x)).join(', '),

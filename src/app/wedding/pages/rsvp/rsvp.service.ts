@@ -3,7 +3,6 @@ import { WEDDING_CONFIG } from '../../wedding.config';
 
 export interface RsvpReply {
   name: string;
-  email: string;
   attending: 'yes' | 'no';
   guests: string;
   diet: string[];

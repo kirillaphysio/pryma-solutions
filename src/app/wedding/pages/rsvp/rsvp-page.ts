@@ -19,7 +19,6 @@ export class RsvpPage {
 
   protected readonly form = this.fb.group({
     name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
     attending: this.fb.control<'yes' | 'no'>('yes'),
     guests: [this.t.guests[0]],
     dietOther: ['', Validators.maxLength(100)],
@@ -38,8 +37,6 @@ export class RsvpPage {
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.value });
   protected readonly nameError = computed(() =>
     this.submitted() && this.value() && this.form.controls.name.invalid ? 'Kérjük, add meg a neved.' : null);
-  protected readonly emailError = computed(() =>
-    this.submitted() && this.value() && this.form.controls.email.invalid ? 'Kérjük, adj meg egy érvényes e-mail-címet.' : null);
 
   protected toggleDiet(d: string) {
     this.diet.update((list) => (list.includes(d) ? list.filter((x) => x !== d) : [...list, d]));
