@@ -9,10 +9,10 @@
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="grid2">
           <label wdField label="Teljes név" [error]="nameError()">
-            <input wdControl formControlName="name" autocomplete="name" placeholder="A neved" required />
+            <input wdControl formControlName="name" autocomplete="name" maxlength="120" placeholder="A neved" required />
           </label>
           <label wdField label="E-mail" [error]="emailError()">
-            <input wdControl formControlName="email" type="email" autocomplete="email" placeholder="te@pelda.hu" required />
+            <input wdControl formControlName="email" type="email" autocomplete="email" maxlength="200" placeholder="te@pelda.hu" required />
           </label>
         </div>
 
@@ -44,7 +44,7 @@
         }
 
         <label wdField label="Üzenet nekünk">
-          <textarea wdControl formControlName="message" placeholder="Dalkérés, emlék, bármi"></textarea>
+          <textarea wdControl formControlName="message" maxlength="1000" placeholder="Dalkérés, emlék, bármi"></textarea>
         </label>
 
         <!-- Honeypot: hidden from people and screen readers; bots fill it and their reply is dropped. -->

@@ -11,5 +11,5 @@ export interface WeddingConfig {
 
 export const WEDDING_CONFIG = new InjectionToken<WeddingConfig>('WEDDING_CONFIG', {
   providedIn: 'root',
-  factory: () => ({ rsvpEndpoint: '' }),
+  factory: () => ({ rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbwLX5vbX_UeCzgEgsfWBDQJv0XgKN2xpc4rARRFl94tFcjAlDGscjJONFvSrVwwaq80/exec' }),
 });
