@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Location, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -38,6 +38,7 @@ const INTRO_SEEN = 'pryma-intro-seen';
 export class App {
   private readonly analytics = inject(AnalyticsService);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   protected readonly showIntro = signal(false);
@@ -57,7 +58,8 @@ export class App {
       if (!this.isBrowser) return;
       try {
         if (sessionStorage.getItem(INTRO_SEEN)) return;
-        if (this.router.url.split(/[?#]/)[0] !== '/') return;
+        // Not router.url: it still reads '/' while the first navigation is in flight.
+        if (!['', '/'].includes(this.location.path().split(/[?#]/)[0])) return;
         sessionStorage.setItem(INTRO_SEEN, '1');
         this.showIntro.set(true);
       } catch {

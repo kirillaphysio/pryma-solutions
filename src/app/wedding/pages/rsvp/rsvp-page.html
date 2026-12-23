@@ -1,0 +1,73 @@
+<section class="rsvp">
+  <div class="rsvp__inner">
+    <header class="rsvp__head">
+      <wd-badge>{{ t.badge }}</wd-badge>
+      <h1 class="t-display-lg">{{ t.title }}</h1>
+    </header>
+
+    <wd-card variant="raised" class="rsvp__card">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="grid2">
+          <label wdField label="Teljes név" [error]="nameError()">
+            <input wdControl formControlName="name" autocomplete="name" maxlength="120" placeholder="A neved" required />
+          </label>
+          <label wdField label="E-mail" [error]="emailError()">
+            <input wdControl formControlName="email" type="email" autocomplete="email" maxlength="200" placeholder="te@pelda.hu" required />
+          </label>
+        </div>
+
+        <fieldset class="choices">
+          <legend class="sr-only">Részvétel</legend>
+          <label wdRadio><input type="radio" formControlName="attending" value="yes" /> Örömmel jövök</label>
+          <label wdRadio><input type="radio" formControlName="attending" value="no" /> Sajnos nem tudok jönni</label>
+        </fieldset>
+
+        @if (attending() === 'yes') {
+          <label wdField label="Vendégek">
+            <select wdControl formControlName="guests">
+              @for (g of t.guests; track g) { <option [value]="g">{{ g }}</option> }
+            </select>
+          </label>
+          <fieldset class="diet">
+            <legend class="t-eyebrow">Ételérzékenység</legend>
+            <div class="diet__tags">
+              @for (d of t.diets; track d) {
+                <button wdTag [selected]="diet().includes(d)" (click)="toggleDiet(d)">{{ d }}</button>
+              }
+            </div>
+            @if (diet().includes(otherDiet)) {
+              <label wdField label="Mire figyeljünk?" class="diet__other">
+                <input wdControl formControlName="dietOther" maxlength="100" placeholder="Például tojás" />
+              </label>
+            }
+          </fieldset>
+        }
+
+        <label wdField label="Üzenet nekünk">
+          <textarea wdControl formControlName="message" maxlength="1000" placeholder="Dalkérés, emlék, bármi"></textarea>
+        </label>
+
+        <!-- Honeypot: hidden from people and screen readers; bots fill it and their reply is dropped. -->
+        <input class="hp" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <p class="t-caption">{{ t.privacy }}</p>
+
+        <div class="actions">
+          <button wdButton size="lg" type="submit" iconRight="send" [disabled]="sending()">
+            {{ sending() ? 'Küldés…' : 'Válasz elküldése' }}
+          </button>
+          @if (failed()) {
+            <wd-toast tone="error">Nem sikerült elküldeni. Próbáld újra egy kicsit később.</wd-toast>
+          }
+        </div>
+      </form>
+    </wd-card>
+  </div>
+
+  <wd-dialog [(open)]="sent" [title]="attending() === 'yes' ? t.thanksTitle : t.sorryTitle">
+    {{ attending() === 'yes' ? t.thanksText : t.sorryText }}
+    <div dialogActions>
+      <button wdButton variant="secondary" type="button" (click)="sent.set(false)">Bezárás</button>
+    </div>
+  </wd-dialog>
+</section>

@@ -1,0 +1,14 @@
+<span #gold class="sky sky--gold"></span>
+<span #dusk class="sky sky--dusk"></span>
+
+<span class="env" aria-hidden="true">
+  <span class="env__back"></span>
+  <span class="env__pocket"></span>
+  <span class="env__flap"></span>
+</span>
+
+<button #sun type="button" class="sun" [attr.aria-label]="w.envelope.open" (click)="open()">
+  <span class="sun__mark">{{ w.couple.a[0] }}<i>&amp;</i>{{ w.couple.b[0] }}</span>
+</button>
+
+<span #ground class="ground"></span>

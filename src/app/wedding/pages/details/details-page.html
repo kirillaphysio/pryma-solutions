@@ -1,0 +1,60 @@
+<section class="hero">
+  <div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__horizon" aria-hidden="true"></div>
+
+  <p class="hero__greeting">{{ w.greeting }}</p>
+  <p class="hero__date">{{ w.dateLabel }}</p>
+  <h1 class="hero__names">
+    <span>{{ w.couple.a }}</span><span class="hero__and">és</span><span>{{ w.couple.b }}</span>
+  </h1>
+  <div class="hero__actions">
+    <a wdButton variant="secondary" size="lg" iconRight="arrow-right" routerLink="visszajelzes">Visszajelzés</a>
+    <div class="countdown"><span class="countdown__n">{{ days() }}</span><span class="t-eyebrow">nap van hátra</span></div>
+  </div>
+</section>
+
+<section class="details">
+  <header class="details__intro">
+    <wd-badge tone="apricot">{{ w.intro.badge }}</wd-badge>
+    <h2 class="t-display-lg">{{ w.intro.title }}</h2>
+    <p class="t-body-lg">{{ w.intro.text }}</p>
+  </header>
+
+  <div class="details__photo" role="img" [attr.aria-label]="w.photoAlt"></div>
+
+  <ol class="tl">
+    @for (p of w.schedule; track p.title; let i = $index) {
+      <li class="tl-row">
+        <span class="tl-dot" [class.tl-dot--hi]="p.highlight"><wd-icon [name]="p.icon" [size]="26" /></span>
+        <wd-card [variant]="p.highlight ? 'sunset' : 'raised'" class="tl-card" [class.tl-l]="i % 2 === 0" [class.tl-r]="i % 2 === 1">
+          <div class="t-display-md">{{ p.time }}</div>
+          <div class="t-eyebrow">{{ p.title }}</div>
+        </wd-card>
+      </li>
+    }
+  </ol>
+
+  <wd-card variant="cream" class="venue">
+    <div>
+      <div class="t-heading-lg">{{ w.venue.name }}</div>
+      <p class="t-body-md venue__address">{{ w.venue.address }}</p>
+    </div>
+    <div class="venue__actions">
+      <a wdButton variant="outline" icon="map-pin" [href]="w.venue.mapUrl" target="_blank" rel="noopener">Megnyitás a térképen</a>
+      <button wdButton variant="outline" icon="calendar" type="button" (click)="addToCalendar()">Naptárba</button>
+    </div>
+  </wd-card>
+
+  <div class="faq">
+    <header class="faq__head">
+      <wd-badge tone="apricot">{{ w.faq.badge }}</wd-badge>
+      <h2 class="t-display-md">{{ w.faq.title }}</h2>
+    </header>
+    @for (f of w.faq.items; track f.q) {
+      <details class="faq__item">
+        <summary class="t-heading-md">{{ f.q }} <wd-icon name="chevron-down" [size]="22" /></summary>
+        <p class="t-body-md">{{ f.a }}@if (f.link; as link) {<a [routerLink]="link.path">{{ link.text }}</a>.}</p>
+      </details>
+    }
+  </div>
+</section>
