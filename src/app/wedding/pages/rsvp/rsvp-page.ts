@@ -18,7 +18,7 @@ export class RsvpPage {
   private readonly rsvp = inject(RsvpService);
 
   protected readonly form = this.fb.group({
-    name: ['', [Validators.required, Validators.maxLength(120)]],
+    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
     attending: this.fb.control<'yes' | 'no'>('yes'),
     guests: [this.t.guests[0]],
@@ -34,11 +34,12 @@ export class RsvpPage {
   protected readonly sent = signal(false);
   private readonly submitted = signal(false);
 
-  private readonly status = toSignal(this.form.statusChanges, { initialValue: this.form.status });
+  // A new object on every edit, so the errors below follow each keystroke. The status alone can stay 'INVALID'.
+  private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.value });
   protected readonly nameError = computed(() =>
-    this.submitted() && this.status() && this.form.controls.name.invalid ? 'Kérjük, add meg a neved.' : null);
+    this.submitted() && this.value() && this.form.controls.name.invalid ? 'Kérjük, add meg a neved.' : null);
   protected readonly emailError = computed(() =>
-    this.submitted() && this.status() && this.form.controls.email.invalid ? 'Kérjük, adj meg egy érvényes e-mail-címet.' : null);
+    this.submitted() && this.value() && this.form.controls.email.invalid ? 'Kérjük, adj meg egy érvényes e-mail-címet.' : null);
 
   protected toggleDiet(d: string) {
     this.diet.update((list) => (list.includes(d) ? list.filter((x) => x !== d) : [...list, d]));

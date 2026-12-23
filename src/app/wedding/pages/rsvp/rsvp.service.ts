@@ -17,8 +17,8 @@ export class RsvpService {
   private readonly config = inject(WEDDING_CONFIG);
 
   /**
-   * Posts the reply to the Apps Script web app. Sent as text/plain with no-cors, which Apps Script
-   * accepts without a CORS preflight; the response cannot be read, so a network error is the only failure seen.
+   * Posts the reply to the Apps Script web app. Sent as text/plain, which needs no CORS preflight
+   * (Apps Script cannot answer one). Resolves only when the script itself answers `{ ok: true }`.
    */
   async send(reply: RsvpReply): Promise<void> {
     const url = this.config.rsvpEndpoint;
@@ -29,11 +29,13 @@ export class RsvpService {
       await new Promise((r) => setTimeout(r, 500));
       return;
     }
-    await fetch(url, {
+    const response = await fetch(url, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...reply, sentAt: new Date().toISOString() }),
     });
+    // A script error or a wrong deployment answers with an HTML page, which fails to parse.
+    const result = await response.json();
+    if (!response.ok || result?.ok !== true) throw new Error('[wedding] the reply was not saved');
   }
 }
