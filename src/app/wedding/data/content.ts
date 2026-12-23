@@ -74,8 +74,8 @@ export const WEDDING = {
     diets: ['Vegetáriánus', 'Vegán', 'Gluténmentes', 'Diófélére allergiás', 'Laktózmentes', 'Egyéb'],
     // Wording of the data notice is yours to adjust.
     privacy: 'A megadott adatokat csak az esküvő szervezéséhez használjuk, és utána töröljük.',
-    thanksTitle: 'Találkozunk!',
-    thanksText: 'A válaszod megérkezett. A részleteket hamarosan elküldjük e-mailben.',
+    thanksTitle: 'Ott tali!',
+    thanksText: 'A válaszod megérkezett.',
     sorryTitle: 'Köszönjük, hogy jelezted!',
     sorryText: 'Hiányozni fogsz. Gondolunk rád a nagy napon.',
   },

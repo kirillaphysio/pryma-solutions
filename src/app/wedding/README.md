@@ -31,7 +31,7 @@ scripts/wedding-rsvp/Code.gs  a Google Sheetbe író kis szkript
 3. Telepítés → Új telepítés → típus: **Webalkalmazás**.
    Végrehajtás mint: **Én**. Hozzáférés: **Bárki**. Telepítés, majd engedélyezd a hozzáférést.
 4. Másold ki a webalkalmazás URL-jét (`…/exec`), és tedd be a `wedding.config.ts`-be.
-5. Próbáld ki az oldalon: a „Visszajelzések” lapon megjelenik egy sor időponttal, névvel, e-maillel,
+5. Próbáld ki az oldalon: a „Visszajelzések” lapon megjelenik egy sor időponttal, névvel,
    részvétellel, vendégekkel, ételérzékenységgel és üzenettel.
 
 Ha később módosítod a szkriptet: Telepítés → Telepítések kezelése → szerkesztés → Új verzió (az URL marad).
@@ -56,7 +56,7 @@ Minden szöveg a `data/content.ts`-ben van. A tervben is helykitöltő volt, ez�
 - Részletek: visszaszámlálás (budapesti idő szerint), menetrend, térképlink, „Naptárba” gomb (.ics fájl).
 - Szállás: egy ajánlott hotel a helyszín közelében (adatai: `data/content.ts`, `stay`).
 - Gyakori kérdések a menetrend és a helyszín után (szövegek: `data/content.ts`, `faq`).
-- Visszajelzés: kötelező név és e-mail ellenőrzéssel; „Sajnos nem tudok jönni” esetén a vendég- és ételkérdések eltűnnek.
+- Visszajelzés: kötelező név ellenőrzéssel; „Sajnos nem tudok jönni” esetén a vendég- és ételkérdések eltűnnek.
 - Mobilon is végigpróbálva (390 px), billentyűzettel is kezelhető, a Google-keresőből kizárva (`noindex`).
 - SSR-biztos: böngészőfüggő kód (localStorage, letöltés) csak a böngészőben fut.
 - Minden stílus a `.wd-root` alatt van: a cégoldal globális stílusai (gombok, címsorok, linkek, mezők) nem

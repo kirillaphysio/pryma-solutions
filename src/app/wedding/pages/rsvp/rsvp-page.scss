@@ -5,7 +5,6 @@
 // Two classes, so this beats the card's own padding.
 .rsvp .rsvp__card { padding: 40px; }
 form { display: grid; gap: 24px; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .choices { display: flex; gap: 32px; flex-wrap: wrap; }
 .diet legend { color: var(--text-2); margin-bottom: 12px; padding: 0; }
