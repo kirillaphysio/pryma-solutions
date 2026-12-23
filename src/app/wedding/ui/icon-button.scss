@@ -1,0 +1,15 @@
+// From the design system's components/bundle.css, scoped under .wd-root.
+.wd-root {
+  .wd-iconbtn {display:inline-grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-pill);border:2px solid transparent;cursor:pointer;transition:transform var(--dur-base) var(--ease-soft),background var(--dur-base) var(--ease-soft)}
+  .wd-iconbtn:hover {transform:translateY(-2px)}
+  .wd-iconbtn:active {transform:scale(.94)}
+  .wd-iconbtn:focus-visible {outline:none;box-shadow:var(--focus-ring)}
+  .wd-iconbtn--sm {width:40px;height:40px}
+  .wd-iconbtn--lg {width:56px;height:56px}
+  .wd-iconbtn--primary {background:var(--accent);color:#fff}
+  .wd-iconbtn--primary:hover {background:var(--accent-hover)}
+  .wd-iconbtn--soft {background:var(--blush-100);color:var(--accent)}
+  .wd-iconbtn--soft:hover {background:var(--blush-300)}
+  .wd-iconbtn--ghost {background:transparent;color:var(--text-1)}
+  .wd-iconbtn--ghost:hover {background:var(--blush-50)}
+}
