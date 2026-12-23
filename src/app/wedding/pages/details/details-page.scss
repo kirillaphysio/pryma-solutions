@@ -86,3 +86,8 @@
   .tl-l, .tl-r { grid-column: 2; justify-self: stretch; margin: 0 0 0 12px; }
   .tl-card { width: auto; text-align: left; }
 }
+
+@media (max-width: 360px) {
+  .details .venue { padding: 24px 16px; }
+  .venue__actions .wd-btn { padding-inline: 16px; }
+}
