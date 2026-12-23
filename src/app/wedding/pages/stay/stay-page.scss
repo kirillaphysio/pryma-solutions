@@ -10,3 +10,4 @@
 .hotel__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .stay__note { margin-top: 24px; }
 @media (max-width: 720px) { .stay { padding: 48px 16px 80px; } }
+@media (max-width: 360px) { .hotel__actions .wd-btn { padding-inline: 16px; } }

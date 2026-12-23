@@ -26,7 +26,7 @@ export const WEDDING = {
   intro: {
     badge: 'A nagy nap',
     title: 'Egy hosszú, aranyló este',
-    text: 'Szeretnénk, ha velünk ünnepelnél. Érkezz kicsit korábban, és hozz magaddal valami meleget az estére.',
+    text: 'Szeretnénk, ha velünk ünnepelnél. A menetrend pedig a következő:',
   },
   // PLACEHOLDER times, as in the design
   schedule: [
