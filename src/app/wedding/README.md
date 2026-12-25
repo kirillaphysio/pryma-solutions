@@ -53,7 +53,7 @@ Minden szöveg a `data/content.ts`-ben van. A tervben is helykitöltő volt, ez�
   a helyére úszik mint lenyugvó nap, majd „lemegy a nap” a háttérben (`envelope/`). Munkamenetenként egyszer
   jelenik meg (új lapon újra látható), az aloldalakra mutató linkeknél nem.
 
-- Részletek: visszaszámlálás (budapesti idő szerint), menetrend, térképlink, „Naptárba” gomb (.ics fájl).
+- Részletek: visszaszámlálás (budapesti idő szerint), menetrend, térképlink, „Naptárba” gomb (`public/wedding/eskuvo.ics`; dátum- vagy helyszínváltozásnál ezt is át kell írni, az időpontok UTC-ben vannak).
 - Szállás: egy ajánlott hotel a helyszín közelében (adatai: `data/content.ts`, `stay`).
 - Gyakori kérdések a menetrend és a helyszín után (szövegek: `data/content.ts`, `faq`).
 - Visszajelzés: kötelező név ellenőrzéssel; „Sajnos nem tudok jönni” esetén a vendég- és ételkérdések eltűnnek.

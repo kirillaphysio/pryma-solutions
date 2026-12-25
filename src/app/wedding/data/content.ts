@@ -17,8 +17,6 @@ export const WEDDING = {
     address: 'Budapest, Kopaszi-gát 2, 1117',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=%C3%96b%C3%B6lh%C3%A1z+Kopaszi-g%C3%A1t+2+Budapest',
   },
-  /** Calendar entry for the "Naptárba" button, in UTC (Budapest is UTC+2 in May): 16:00–02:00 local. */
-  calendar: { start: '20270515T140000Z', end: '20270516T000000Z', title: 'Réka és Martin esküvője' },
   envelope: {
     eyebrow: 'Meghívó',
     open: 'Meghívó megnyitása',
