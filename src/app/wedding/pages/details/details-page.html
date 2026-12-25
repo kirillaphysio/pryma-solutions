@@ -41,7 +41,8 @@
     </div>
     <div class="venue__actions">
       <a wdButton variant="outline" icon="map-pin" [href]="w.venue.mapUrl" target="_blank" rel="noopener">Megnyitás a térképen</a>
-      <button wdButton variant="outline" icon="calendar" type="button" (click)="addToCalendar()">Naptárba</button>
+      <!-- A real file, not a generated blob: iOS only offers "Add to Calendar" for a served .ics. -->
+      <a wdButton variant="outline" icon="calendar" href="wedding/eskuvo.ics" type="text/calendar">Naptárba</a>
     </div>
   </wd-card>
 
