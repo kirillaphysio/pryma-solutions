@@ -1,0 +1,2 @@
+# Calendar files require CRLF line endings.
+*.ics text eol=crlf
