@@ -24,7 +24,7 @@ import {
   PryTextLink,
 } from '../../ds';
 
-const CONTACT_EMAIL = 'info@pryma-solutions.hu';
+const CONTACT_EMAIL = 'pryma.solutions@icloud.com';
 
 @Component({
   selector: 'pry-contact',
